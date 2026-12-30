@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Travel Advisor Checklist | เช็คลิสเตรียมตัวเดินทาง</title>
-    <meta name="description" content="เช็คลิสเตรียมตัวเดินทางพร้อมคำแนะนำจาก AI แยกระดับความสำคัญ ข้อห้าม ของซื้อหน้างานได้ และซิงก์ผ่าน Google Sheets">
+    <meta name="description"
+        content="เช็คลิสเตรียมตัวเดินทางพร้อมคำแนะนำจาก AI แยกระดับความสำคัญ ข้อห้าม ของซื้อหน้างานได้ และซิงก์ผ่าน Google Sheets">
     <meta name="theme-color" content="#ea580c">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="manifest" href="manifest.json">
@@ -13,9 +16,12 @@
     <link rel="apple-touch-icon" href="icons/icon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
     <div class="app-shell">
         <!-- Sticky Compact Header -->
@@ -32,20 +38,49 @@
                     </div>
                 </div>
                 <div class="header-actions">
-                    <button id="syncStatusBtn" class="sync-pill" type="button" aria-label="ตั้งค่าซิงก์ Google Sheets" title="ซิงก์ข้อมูลและตั้งค่า">
+                    <button id="syncStatusBtn" class="sync-pill" type="button" aria-label="ตั้งค่าซิงก์ Google Sheets"
+                        title="ซิงก์ข้อมูลและตั้งค่า">
                         <span class="sync-dot" id="syncDot" aria-hidden="true"></span>
                         <span class="sync-label" id="syncLabel">เครื่องนี้</span>
                     </button>
                     <button id="notesBtn" class="icon-btn" type="button" aria-label="บันทึกโน้ต" title="โน้ตส่วนตัว">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 20h9" />
+                            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                        </svg>
                         <span class="btn-dot" id="notesDot" hidden aria-hidden="true"></span>
                     </button>
-                    <button id="summaryBtn" class="icon-btn" type="button" aria-label="สรุปรายการ" title="สรุปภาพรวมทุกช่วง">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>
+                    <button id="summaryBtn" class="icon-btn" type="button" aria-label="สรุปรายการ"
+                        title="สรุปภาพรวมทุกช่วง">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="4" y="3" width="16" height="18" rx="2" />
+                            <path d="M8 8h8" />
+                            <path d="M8 12h8" />
+                            <path d="M8 16h5" />
+                        </svg>
                     </button>
-                    <button id="themeToggle" class="icon-btn" type="button" aria-label="สลับโหมดสี" title="สลับโหมดสว่าง/มืด">
-                        <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-                        <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <button id="themeToggle" class="icon-btn" type="button" aria-label="สลับโหมดสี"
+                        title="สลับโหมดสว่าง/มืด">
+                        <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2" />
+                            <path d="M12 20v2" />
+                            <path d="m4.93 4.93 1.41 1.41" />
+                            <path d="m17.66 17.66 1.41 1.41" />
+                            <path d="M2 12h2" />
+                            <path d="M20 12h2" />
+                            <path d="m6.34 17.66-1.41 1.41" />
+                            <path d="m19.07 4.93-1.41 1.41" />
+                        </svg>
+                        <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden
+                            aria-hidden="true">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                        </svg>
                     </button>
                 </div>
             </div>
@@ -64,7 +99,8 @@
                     </div>
                     <span class="must-badge" id="mustBadge">🔴 ต้องมีเหลือ 0</span>
                 </div>
-                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+                    id="progressTrack">
                     <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
                 </div>
             </section>
@@ -76,9 +112,16 @@
             <section class="filter-bar" aria-label="ตัวกรองและค้นหา">
                 <div class="filter-chips" id="filterChips"></div>
                 <div class="search-box">
-                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <input type="search" id="searchInput" class="search-input" placeholder="ค้นหารายการหรือคำแนะนำ..." aria-label="ค้นหารายการ">
-                    <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="ล้างคำค้นหา" hidden>&times;</button>
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input type="search" id="searchInput" class="search-input" placeholder="ค้นหารายการหรือคำแนะนำ..."
+                        aria-label="ค้นหารายการ" autocomplete="off" spellcheck="false">
+                    <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="ล้างคำค้นหา"
+                        hidden>&times;</button>
                 </div>
             </section>
 
@@ -90,7 +133,10 @@
                         <span>คำแนะนำจาก AI สำหรับทริปนี้</span>
                         <span class="ai-updated" id="aiUpdatedText"></span>
                     </span>
-                    <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
                 </summary>
                 <ul class="ai-briefing-list" id="aiBriefingList"></ul>
             </details>
@@ -123,7 +169,8 @@
                     <span class="notes-hint">ซิงก์ร่วมกับ Google Sheets อัตโนมัติ (ถ้าเชื่อมต่อไว้)</span>
                     <span id="notesSaveStatus" class="save-badge">บันทึกแล้ว</span>
                 </div>
-                <textarea id="notesTextarea" class="textarea-input" rows="8" placeholder="เช่น หมายเลขห้องสอบ, ชื่อโรงแรม, เบอร์ฉุกเฉิน, ของฝากที่ต้องซื้อ..."></textarea>
+                <textarea id="notesTextarea" class="textarea-input" rows="8"
+                    placeholder="เช่น หมายเลขห้องสอบ, ชื่อโรงแรม, เบอร์ฉุกเฉิน, ของฝากที่ต้องซื้อ..."></textarea>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-close="notesModal">เสร็จสิ้น</button>
@@ -132,7 +179,8 @@
     </div>
 
     <!-- Summary Modal -->
-    <div id="summaryModal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="summaryModalTitle">
+    <div id="summaryModal" class="modal-overlay" hidden role="dialog" aria-modal="true"
+        aria-labelledby="summaryModalTitle">
         <div class="modal-sheet modal-sheet-lg">
             <div class="modal-header">
                 <h2 id="summaryModalTitle">📊 สรุปความพร้อมทุกช่วง</h2>
@@ -156,16 +204,19 @@
             <div class="modal-body">
                 <div class="sync-status-card" id="syncStatusCard">
                     <strong id="syncCardTitle">โหมดบันทึกเฉพาะเครื่องนี้</strong>
-                    <p id="syncCardDesc">สถานะที่ติ๊กถูกจำในเครื่องนี้ทันที เชื่อมต่อ Google Sheets เพื่อซิงก์ข้ามมือถือและคอม</p>
+                    <p id="syncCardDesc">สถานะที่ติ๊กถูกจำในเครื่องนี้ทันที เชื่อมต่อ Google Sheets
+                        เพื่อซิงก์ข้ามมือถือและคอม</p>
                 </div>
 
                 <div class="form-group">
                     <label for="syncUrlInput">Apps Script Web App URL</label>
-                    <input type="url" id="syncUrlInput" class="text-input" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+                    <input type="url" id="syncUrlInput" class="text-input"
+                        placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
                 </div>
                 <div class="form-group">
                     <label for="syncPinInput">รหัส PIN (ต้องตรงกับ SYNC_PIN ใน Code.gs)</label>
-                    <input type="password" id="syncPinInput" class="text-input" placeholder="เช่น 1234" autocomplete="off">
+                    <input type="password" id="syncPinInput" class="text-input" placeholder="เช่น 1234"
+                        autocomplete="off">
                 </div>
 
                 <div class="btn-row">
@@ -173,14 +224,17 @@
                     <button type="button" id="syncNowBtn" class="btn btn-secondary">ซิงก์ตอนนี้</button>
                     <button type="button" id="saveSyncBtn" class="btn btn-primary">บันทึกและเชื่อมต่อ</button>
                 </div>
-                <button type="button" id="disconnectSyncBtn" class="btn-link-danger" hidden>ยกเลิกการเชื่อมต่อ Google Sheets</button>
+                <button type="button" id="disconnectSyncBtn" class="btn-link-danger" hidden>ยกเลิกการเชื่อมต่อ Google
+                    Sheets</button>
 
                 <details class="setup-guide">
                     <summary>วิธีตั้งค่า Google Sheets (ทำครั้งเดียว 3 ขั้นตอน)</summary>
                     <ol>
                         <li>สร้าง Google Sheet เปล่า 1 ไฟล์ แล้วเปิด <strong>Extensions → Apps Script</strong></li>
-                        <li>นำโค้ดจากไฟล์ <code>apps-script/Code.gs</code> ในโปรเจกต์นี้ไปวาง แก้ <code>SYNC_PIN</code> เป็นรหัสของคุณแล้วกด Save</li>
-                        <li>กด <strong>Deploy → New deployment → Web app</strong> ตั้ง <em>Execute as: Me</em> และ <em>Who has access: Anyone</em> แล้วคัดลอก URL มาวางด้านบน</li>
+                        <li>นำโค้ดจากไฟล์ <code>apps-script/Code.gs</code> ในโปรเจกต์นี้ไปวาง แก้ <code>SYNC_PIN</code>
+                            เป็นรหัสของคุณแล้วกด Save</li>
+                        <li>กด <strong>Deploy → New deployment → Web app</strong> ตั้ง <em>Execute as: Me</em> และ
+                            <em>Who has access: Anyone</em> แล้วคัดลอก URL มาวางด้านบน</li>
                     </ol>
                 </details>
 
@@ -192,7 +246,8 @@
                         <button type="button" id="exportStateBtn" class="btn btn-secondary">⬇️ Export JSON</button>
                         <button type="button" id="importStateBtn" class="btn btn-secondary">⬆️ Import JSON</button>
                         <input type="file" id="importFileInput" accept="application/json,.json" hidden>
-                        <button type="button" id="resetTripBtn" class="btn btn-danger-outline">🔄 รีเซ็ตสถานะทริปนี้</button>
+                        <button type="button" id="resetTripBtn" class="btn btn-danger-outline">🔄
+                            รีเซ็ตสถานะทริปนี้</button>
                     </div>
                 </div>
             </div>
@@ -204,4 +259,5 @@
 
     <script src="app.js"></script>
 </body>
+
 </html>

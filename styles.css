@@ -120,7 +120,9 @@
 }
 
 /* --- Reset & Base --- */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -145,7 +147,10 @@ body {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
     font-family: inherit;
     color: inherit;
 }
@@ -265,10 +270,21 @@ button, input, select, textarea {
     flex-shrink: 0;
 }
 
-.sync-pill[data-status="synced"] .sync-dot { background-color: var(--success); }
-.sync-pill[data-status="syncing"] .sync-dot { background-color: var(--warning); }
-.sync-pill[data-status="error"] .sync-dot { background-color: var(--danger); }
-.sync-pill[data-status="offline"] .sync-dot { background-color: var(--warning); }
+.sync-pill[data-status="synced"] .sync-dot {
+    background-color: var(--success);
+}
+
+.sync-pill[data-status="syncing"] .sync-dot {
+    background-color: var(--warning);
+}
+
+.sync-pill[data-status="error"] .sync-dot {
+    background-color: var(--danger);
+}
+
+.sync-pill[data-status="offline"] .sync-dot {
+    background-color: var(--warning);
+}
 
 .icon-btn {
     position: relative;
@@ -970,7 +986,9 @@ button, input, select, textarea {
     flex-wrap: wrap;
 }
 
-.text-input, .select-input, .textarea-input {
+.text-input,
+.select-input,
+.textarea-input {
     width: 100%;
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-sm);
@@ -982,7 +1000,9 @@ button, input, select, textarea {
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.text-input:focus, .select-input:focus, .textarea-input:focus {
+.text-input:focus,
+.select-input:focus,
+.textarea-input:focus {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px var(--accent-soft);
 }
@@ -1125,8 +1145,15 @@ button, input, select, textarea {
 }
 
 @keyframes sheetUp {
-    from { transform: translateY(28px); opacity: 0.7; }
-    to { transform: translateY(0); opacity: 1; }
+    from {
+        transform: translateY(28px);
+        opacity: 0.7;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
 }
 
 .modal-header {
@@ -1400,8 +1427,15 @@ button, input, select, textarea {
 }
 
 @keyframes toastIn {
-    from { transform: translateY(10px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
+    from {
+        transform: translateY(10px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
 }
 
 /* --- Responsive Desktop Enhancements --- */

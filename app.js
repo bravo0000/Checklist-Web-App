@@ -469,6 +469,7 @@
     }
 
     function renderCategories() {
+        if (!currentTrip) return;
         categoriesListEl.innerHTML = "";
         const phaseCats = currentTrip.categories.filter((c) => c.phase === activePhaseId);
         let renderedCount = 0;

@@ -13,7 +13,7 @@
  */
 
 // 🔒 เปลี่ยนรหัส PIN นี้เป็นของคุณเอง (ต้องตรงกับที่กรอกบนหน้าเว็บ)
-const SYNC_PIN = "1234";
+const SYNC_PIN = "CHANGE_ME";
 
 // ชื่อชีตที่สคริปต์จะสร้างให้อัตโนมัติ
 const SHEET_STATE = "TripSyncState";
