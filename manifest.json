@@ -1,0 +1,20 @@
+{
+  "name": "Travel Advisor Checklist",
+  "short_name": "TripCheck",
+  "description": "เช็คลิสเตรียมตัวเดินทางพร้อมคำแนะนำจาก AI และซิงก์ข้อมูลผ่าน Google Sheets",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fafc",
+  "theme_color": "#ea580c",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

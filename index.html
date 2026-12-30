@@ -2,207 +2,206 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Travel Checklist | เช็คลิสเตรียมตัวก่อนเดินทาง</title>
-    <meta name="description" content="เช็คลิสเตรียมตัวก่อนเดินทาง แก้ไขจุดหมายปลายทางได้ จัดการรายการได้ยืดหยุ่น">
-    <!-- Google Fonts: Outfit & Noto Sans Thai -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Travel Advisor Checklist | เช็คลิสเตรียมตัวเดินทาง</title>
+    <meta name="description" content="เช็คลิสเตรียมตัวเดินทางพร้อมคำแนะนำจาก AI แยกระดับความสำคัญ ข้อห้าม ของซื้อหน้างานได้ และซิงก์ผ่าน Google Sheets">
+    <meta name="theme-color" content="#ea580c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+    <link rel="apple-touch-icon" href="icons/icon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Main Stylesheet -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="background-decorations">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-    </div>
-
-    <div class="app-container">
-        <!-- Header Section -->
+    <div class="app-shell">
+        <!-- Sticky Compact Header -->
         <header class="app-header">
-            <div class="logo-area">
-                <span class="logo-icon">🚗</span>
-                <div>
-                    <div class="editable-header">
-                        <h1 id="tripTitle">กำลังโหลด...</h1>
-                        <button id="editTripBtn" class="btn-edit-trip" aria-label="แก้ไขจุดหมายปลายทาง" title="แก้ไขจุดหมายและจำนวนวัน">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
-                        </button>
+            <div class="header-inner">
+                <div class="brand-group">
+                    <span class="trip-emoji" id="tripIcon" aria-hidden="true">🚗</span>
+                    <div class="brand-text">
+                        <div class="trip-title-row">
+                            <h1 id="tripTitle">กำลังโหลด...</h1>
+                            <select id="tripSelect" class="trip-select" aria-label="เลือกทริป" hidden></select>
+                        </div>
+                        <p id="tripSubtitle" class="trip-subtitle">กำลังโหลดข้อมูลทริป...</p>
                     </div>
-                    <p class="subtitle">เตรียมความพร้อมก่อนออกจากห้องพักอย่างมั่นใจ</p>
                 </div>
-            </div>
-            <div class="theme-toggle-area">
-                <button id="themeToggle" class="btn-icon" aria-label="เปลี่ยนโหมดสี">
-                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-                </button>
+                <div class="header-actions">
+                    <button id="syncStatusBtn" class="sync-pill" type="button" aria-label="ตั้งค่าซิงก์ Google Sheets" title="ซิงก์ข้อมูลและตั้งค่า">
+                        <span class="sync-dot" id="syncDot" aria-hidden="true"></span>
+                        <span class="sync-label" id="syncLabel">เครื่องนี้</span>
+                    </button>
+                    <button id="notesBtn" class="icon-btn" type="button" aria-label="บันทึกโน้ต" title="โน้ตส่วนตัว">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                        <span class="btn-dot" id="notesDot" hidden aria-hidden="true"></span>
+                    </button>
+                    <button id="summaryBtn" class="icon-btn" type="button" aria-label="สรุปรายการ" title="สรุปภาพรวมทุกช่วง">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>
+                    </button>
+                    <button id="themeToggle" class="icon-btn" type="button" aria-label="สลับโหมดสี" title="สลับโหมดสว่าง/มืด">
+                        <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                        <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </button>
+                </div>
             </div>
         </header>
 
-        <!-- Edit Trip Modal -->
-        <div id="editTripModal" class="modal-overlay" style="display: none;">
-            <div class="modal-content glass-panel">
-                <div class="modal-header">
-                    <h2>✏️ แก้ไขรายละเอียดทริป</h2>
-                    <button id="closeEditModal" class="btn-modal-close" aria-label="ปิด">&times;</button>
-                </div>
-                <div class="modal-body">
-                    <div class="form-group">
-                        <label for="inputDestination">🗺️ จุดหมายปลายทาง</label>
-                        <input type="text" id="inputDestination" class="modal-input" placeholder="เช่น เชียงใหม่, ภูเก็ต, โตเกียว..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="inputDays">📅 จำนวนวัน</label>
-                        <input type="number" id="inputDays" class="modal-input" min="1" max="365" placeholder="เช่น 3, 5, 7..." required>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button id="cancelEditTrip" class="btn btn-secondary">ยกเลิก</button>
-                    <button id="saveEditTrip" class="btn btn-primary">💾 บันทึก</button>
-                </div>
-            </div>
-        </div>
+        <main class="main-content">
+            <!-- Notice Banner (for file:// warning or load errors) -->
+            <div id="appBanner" class="app-banner" hidden role="alert"></div>
 
-        <!-- Add Category Modal -->
-        <div id="addCategoryModal" class="modal-overlay" style="display: none;">
-            <div class="modal-content glass-panel">
-                <div class="modal-header">
-                    <h2>📂 เพิ่มหมวดหมู่ใหม่</h2>
-                    <button id="closeAddCategoryModal" class="btn-modal-close" aria-label="ปิด">&times;</button>
-                </div>
-                <div class="modal-body">
-                    <div class="form-group">
-                        <label for="inputCategoryName">ชื่อหมวดหมู่</label>
-                        <input type="text" id="inputCategoryName" class="modal-input" placeholder="เช่น ของฝาก, อุปกรณ์กีฬา..." required>
+            <!-- Slim Readiness Strip -->
+            <section class="progress-strip" aria-label="ความพร้อมช่วงปัจจุบัน">
+                <div class="progress-top">
+                    <div class="progress-left">
+                        <span class="progress-percent" id="phasePercent">0%</span>
+                        <span class="progress-meta" id="phaseCounts">เสร็จแล้ว 0 / 0</span>
                     </div>
-                    <div class="form-group">
-                        <label for="inputCategoryIcon">ไอคอน Emoji</label>
-                        <input type="text" id="inputCategoryIcon" class="modal-input" placeholder="เช่น 🎁, ⚽, 🏖️..." maxlength="4">
-                    </div>
-                    <div class="form-group">
-                        <label for="inputCategoryTab">สำหรับ</label>
-                        <select id="inputCategoryTab" class="modal-input">
-                            <option value="outgoing">ขาไป (ออกจากห้องพัก)</option>
-                            <option value="incoming">ขากลับ</option>
-                        </select>
-                    </div>
+                    <span class="must-badge" id="mustBadge">🔴 ต้องมีเหลือ 0</span>
                 </div>
-                <div class="modal-footer">
-                    <button id="cancelAddCategory" class="btn btn-secondary">ยกเลิก</button>
-                    <button id="saveAddCategory" class="btn btn-primary">➕ เพิ่มหมวดหมู่</button>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+                    <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
                 </div>
-            </div>
-        </div>
+            </section>
 
-        <!-- Summary Modal -->
-        <div id="summaryModal" class="modal-overlay" style="display: none;">
-            <div class="modal-content glass-panel modal-large">
-                <div class="modal-header">
-                    <h2>📊 สรุปรายการก่อนออกเดินทาง</h2>
-                    <button id="closeSummaryModal" class="btn-modal-close" aria-label="ปิด">&times;</button>
-                </div>
-                <div class="modal-body" id="summaryContent">
-                    <!-- Dynamic summary will be inserted here -->
-                </div>
-                <div class="modal-footer">
-                    <button id="closeSummaryBtn" class="btn btn-secondary">ปิด</button>
-                </div>
-            </div>
-        </div>
+            <!-- 4-Phase Timeline Tabs -->
+            <nav class="phase-tabs" id="phaseTabs" aria-label="ช่วงการเดินทาง"></nav>
 
-        <!-- Progress Dashboard -->
-        <section class="dashboard-card glass-panel animate-fade-in">
-            <div class="dashboard-content">
-                <div class="progress-details">
-                    <h2>ความพร้อมในการเดินทาง</h2>
-                    <p id="motivationalMessage" class="motivational-text">กำลังโหลด...</p>
-                    
-                    <div class="progress-bar-container">
-                        <div id="progressBar" class="progress-bar" style="width: 0%"></div>
-                    </div>
-                    
-                    <div class="progress-stats">
-                        <span class="stat-text"><strong id="completedCount">0</strong> จาก <strong id="totalCount">0</strong> รายการสำเร็จ</span>
-                        <span id="percentText" class="percent-badge">0%</span>
-                    </div>
+            <!-- Quick Filter Chips + Search -->
+            <section class="filter-bar" aria-label="ตัวกรองและค้นหา">
+                <div class="filter-chips" id="filterChips"></div>
+                <div class="search-box">
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="search" id="searchInput" class="search-input" placeholder="ค้นหารายการหรือคำแนะนำ..." aria-label="ค้นหารายการ">
+                    <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="ล้างคำค้นหา" hidden>&times;</button>
                 </div>
-                
-                <div class="quick-status-grid" id="quickStatusGrid">
-                    <!-- Dynamic mini status icons will be inserted here -->
-                </div>
-            </div>
-            
-            <div class="dashboard-actions">
-                <div class="dashboard-actions-left">
-                    <button id="resetBtn" class="btn btn-secondary">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M16 3h5v5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 21H3v-5"/></svg>
-                        รีเซ็ตเช็คลิสทั้งหมด
-                    </button>
-                    <button id="summaryBtn" class="btn btn-accent">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
-                        ดูสรุป
-                    </button>
-                </div>
-                <div class="countdown-badge">
-                    <span class="countdown-label">ระยะเวลาเดินทาง:</span>
-                    <span id="countdownValue" class="countdown-value">กำลังโหลด...</span>
-                </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Tab Switcher -->
-        <div class="tab-switcher-container">
-            <div class="tab-switcher glass-panel animate-fade-in">
-                <button id="tabOutgoingBtn" class="tab-btn active" data-tab="outgoing">
-                    <span class="tab-btn-icon">🚪</span>
-                    <span id="tabOutgoingLabel">ออกจากห้องพัก (ขาไป)</span>
-                </button>
-                <button id="tabIncomingBtn" class="tab-btn" data-tab="incoming">
-                    <span class="tab-btn-icon">🏡</span>
-                    <span id="tabIncomingLabel">ขากลับ</span>
-                </button>
+            <!-- Collapsible AI Briefing -->
+            <details class="ai-briefing" id="aiBriefing" hidden>
+                <summary class="ai-briefing-summary">
+                    <span class="ai-briefing-title">
+                        <span aria-hidden="true">✨</span>
+                        <span>คำแนะนำจาก AI สำหรับทริปนี้</span>
+                        <span class="ai-updated" id="aiUpdatedText"></span>
+                    </span>
+                    <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <ul class="ai-briefing-list" id="aiBriefingList"></ul>
+            </details>
+
+            <!-- Categories List -->
+            <section class="categories-list" id="categoriesList" aria-live="polite"></section>
+
+            <!-- Empty Filter State -->
+            <div class="empty-state" id="emptyState" hidden>
+                <span class="empty-icon" aria-hidden="true">🔍</span>
+                <p id="emptyStateText">ไม่พบรายการที่ตรงกับตัวกรอง</p>
+                <button type="button" id="resetFilterBtn" class="btn btn-secondary">แสดงทั้งหมด</button>
             </div>
-        </div>
-
-        <!-- Travel Notes Section -->
-        <section class="notes-card glass-panel animate-fade-in">
-            <div class="notes-header">
-                <div class="notes-title">
-                    <span class="notes-icon">📓</span>
-                    <h2>บันทึกความจำและโน้ตเดินทาง (Travel Notes)</h2>
-                </div>
-                <span id="saveStatus" class="save-status">บันทึกอัตโนมัติแล้ว 💾</span>
-            </div>
-            <textarea id="travelNotes" class="notes-textarea" placeholder="พิมพ์บันทึกรายละเอียดเพิ่มเติมที่นี่ เช่น หมายเลขห้องสอบ, เบอร์ติดต่อฉุกเฉิน, ของที่ต้องซื้อกลับบ้าน หรือข้อความเตือนความจำส่วนตัว..."></textarea>
-        </section>
-
-        <!-- Add Category Button -->
-        <div class="add-category-area animate-fade-in">
-            <button id="addCategoryBtn" class="btn btn-add-category">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                เพิ่มหมวดหมู่ใหม่
-            </button>
-        </div>
-
-        <!-- Checklist Categories Grid -->
-        <main class="categories-grid" id="categoriesGrid">
-            <!-- JavaScript will populate categories and items here dynamically -->
         </main>
 
-        <!-- Toast Notification Area -->
-        <div id="toastContainer" class="toast-container"></div>
-
-        <!-- Footer -->
         <footer class="app-footer">
-            <p id="footerMessage">จัดเตรียมห้องเรียบร้อย แล้วเดินทางอย่างสุขใจ ❤️</p>
-            <p class="copyright">พัฒนาด้วยความใส่ใจเป็นพิเศษเพื่อทริปแสนปลอดภัย</p>
+            <p id="footerText">จัดรายการและคำแนะนำโดย AI · ปรับปรุงข้อมูลผ่านแชทแล้ว Deploy ขึ้น GitHub Pages</p>
         </footer>
     </div>
 
-    <!-- Main JavaScript File -->
+    <!-- Notes Modal -->
+    <div id="notesModal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="notesModalTitle">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h2 id="notesModalTitle">📓 โน้ตส่วนตัว</h2>
+                <button type="button" class="modal-close" data-close="notesModal" aria-label="ปิด">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="notes-status-row">
+                    <span class="notes-hint">ซิงก์ร่วมกับ Google Sheets อัตโนมัติ (ถ้าเชื่อมต่อไว้)</span>
+                    <span id="notesSaveStatus" class="save-badge">บันทึกแล้ว</span>
+                </div>
+                <textarea id="notesTextarea" class="textarea-input" rows="8" placeholder="เช่น หมายเลขห้องสอบ, ชื่อโรงแรม, เบอร์ฉุกเฉิน, ของฝากที่ต้องซื้อ..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-close="notesModal">เสร็จสิ้น</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Modal -->
+    <div id="summaryModal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="summaryModalTitle">
+        <div class="modal-sheet modal-sheet-lg">
+            <div class="modal-header">
+                <h2 id="summaryModalTitle">📊 สรุปความพร้อมทุกช่วง</h2>
+                <button type="button" class="modal-close" data-close="summaryModal" aria-label="ปิด">&times;</button>
+            </div>
+            <div class="modal-body" id="summaryContent"></div>
+            <div class="modal-footer modal-footer-between">
+                <button type="button" id="copySummaryBtn" class="btn btn-secondary">📋 คัดลอกสรุป</button>
+                <button type="button" class="btn btn-primary" data-close="summaryModal">ปิด</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cloud Sync & Settings Modal -->
+    <div id="syncModal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+        <div class="modal-sheet modal-sheet-lg">
+            <div class="modal-header">
+                <h2 id="syncModalTitle">☁️ ซิงก์ Google Sheets &amp; ตั้งค่า</h2>
+                <button type="button" class="modal-close" data-close="syncModal" aria-label="ปิด">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="sync-status-card" id="syncStatusCard">
+                    <strong id="syncCardTitle">โหมดบันทึกเฉพาะเครื่องนี้</strong>
+                    <p id="syncCardDesc">สถานะที่ติ๊กถูกจำในเครื่องนี้ทันที เชื่อมต่อ Google Sheets เพื่อซิงก์ข้ามมือถือและคอม</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="syncUrlInput">Apps Script Web App URL</label>
+                    <input type="url" id="syncUrlInput" class="text-input" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="syncPinInput">รหัส PIN (ต้องตรงกับ SYNC_PIN ใน Code.gs)</label>
+                    <input type="password" id="syncPinInput" class="text-input" placeholder="เช่น 1234" autocomplete="off">
+                </div>
+
+                <div class="btn-row">
+                    <button type="button" id="testSyncBtn" class="btn btn-secondary">ทดสอบเชื่อมต่อ</button>
+                    <button type="button" id="syncNowBtn" class="btn btn-secondary">ซิงก์ตอนนี้</button>
+                    <button type="button" id="saveSyncBtn" class="btn btn-primary">บันทึกและเชื่อมต่อ</button>
+                </div>
+                <button type="button" id="disconnectSyncBtn" class="btn-link-danger" hidden>ยกเลิกการเชื่อมต่อ Google Sheets</button>
+
+                <details class="setup-guide">
+                    <summary>วิธีตั้งค่า Google Sheets (ทำครั้งเดียว 3 ขั้นตอน)</summary>
+                    <ol>
+                        <li>สร้าง Google Sheet เปล่า 1 ไฟล์ แล้วเปิด <strong>Extensions → Apps Script</strong></li>
+                        <li>นำโค้ดจากไฟล์ <code>apps-script/Code.gs</code> ในโปรเจกต์นี้ไปวาง แก้ <code>SYNC_PIN</code> เป็นรหัสของคุณแล้วกด Save</li>
+                        <li>กด <strong>Deploy → New deployment → Web app</strong> ตั้ง <em>Execute as: Me</em> และ <em>Who has access: Anyone</em> แล้วคัดลอก URL มาวางด้านบน</li>
+                    </ol>
+                </details>
+
+                <hr class="divider">
+
+                <div class="backup-section">
+                    <h3>สำรองข้อมูลและจัดการทริปนี้</h3>
+                    <div class="btn-row">
+                        <button type="button" id="exportStateBtn" class="btn btn-secondary">⬇️ Export JSON</button>
+                        <button type="button" id="importStateBtn" class="btn btn-secondary">⬆️ Import JSON</button>
+                        <input type="file" id="importFileInput" accept="application/json,.json" hidden>
+                        <button type="button" id="resetTripBtn" class="btn btn-danger-outline">🔄 รีเซ็ตสถานะทริปนี้</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Area -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
     <script src="app.js"></script>
 </body>
 </html>

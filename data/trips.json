@@ -1,0 +1,15 @@
+{
+  "defaultTripId": "buriram-5d",
+  "trips": [
+    {
+      "id": "buriram-5d",
+      "title": "ไปบุรีรัมย์",
+      "destination": "บุรีรัมย์",
+      "days": 5,
+      "subtitle": "ขับรถไปเอง · มีสอบสำคัญ · ปิดห้องพัก 5 วัน",
+      "icon": "🚗",
+      "file": "data/trips/buriram-5d.json",
+      "updatedAt": "2026-12-30"
+    }
+  ]
+}
